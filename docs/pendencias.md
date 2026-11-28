@@ -21,6 +21,10 @@ Estado em **28/11/2026**. Este arquivo existe para o autor (e a IA) retomarem de
 3. No notebook: `apt-cache policy fonts-atkinson-hyperlegible fonts-roboto-slab` (e se falta a Atkinson no Mint, embutir).
 4. **Mergear** `feature/tema-hifi` na `dev` (PR) e testar no notebook; apagar as branches remotas já mergeadas.
 
+## Decidido pelo autor em 28/11/2026 (para depois do MVP, M10)
+- **Instalador Windows: opção B** (ADR-0031) — trocar o toolkit da `ui/` por um multiplataforma (candidato Qt/PySide), porque a máquina do orientador é Windows. `core/player.py` continua em GStreamer (tem build Windows oficial). Exceção aberta à restrição 3 só para essa frente: a UI do instalador Windows pode vir de `pip`, empacotada no instalador — o MVP em Linux continua só-apt.
+- **Não implementar agora.** Não há tempo nesta sessão; retomar depois do M9. Ao retomar: abrir ADR da escolha exata do toolkit, atualizar a seção 6 e o roteiro M10 do CLAUDE.md.
+
 ## Decididas pelo autor em 28/11/2026 (a implementar)
 - Estado no visor: **"PAUSADO"** em maiúsculas (como "TOCANDO"); números de largura igual (recomendado).
 - **Artista e ano também na Estante**, sob a capa.

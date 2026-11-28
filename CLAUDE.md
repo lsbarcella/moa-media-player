@@ -244,6 +244,7 @@ O `tools/measure.sh` deve medir esses números de forma repetível, por exemplo 
 - **Configuração para daltonismo**, como camada extra de acessibilidade, também dentro de "Configurações" (ADR-0006).
 - **As demais opções do preview ficam na primeira alternativa** (padrão): o visor do rádio diz o estado ("TOCANDO: Faixa 3 de 12"); avisos e confirmações ficam até a próxima ação; a "estante que lembra" (continuar a ouvir, ouvidos há pouco e lugar vazio) fica ligada.
 - Aceitas pelo autor "por enquanto" (podem ser revistas): o que vem do MusicBrainz fica só no cache do app, sem reescrever tags; atualizações aparecem na próxima abertura; API via `urllib` do Python, sem dependência nova; conexão detectada com `Gio.NetworkMonitor`; discos montados são virtuais (referências, sem copiar arquivos).
+- **Instalador Windows (28/11/2026, ADR-0031):** troca de toolkit na `ui/` (opção B), com exceção à restrição 3 só para essa frente — a stack de UI do instalador Windows pode vir de `pip`/PyPI, empacotada no instalador, nunca instalada em tempo de execução pelo usuário. A restrição 3 continua inteira para o MVP em Linux. Implementação fica para depois do M9.
 
 **Recomendadas por mim, aguardando confirmação:**
 - Detalhe de pesquisa: tratar o skeuomorfismo como **hipótese com evidência mista** (Urbano 2022 a favor, Ellis & Marshall 2019 contra), a validar com o usuário.
@@ -274,7 +275,7 @@ Siga em ordem. Termine cada marco com algo executável, uma explicação ao auto
 9. **M8 – Empacotamento (`.deb`):** `tools/build_deb.sh` gera `dist/moa-media-player_VERSAO_all.deb` com o app, o comando `moa`, o `.desktop`, o ícone e as dependências declaradas (ADR-0019). Testar a instalação **sem internet** e numa máquina limpa (no notebook do usuário, Mint XFCE).
 10. **M10 – Instaladores (depois do MVP, pedido pelo autor em 27/11/2026):** o autor **quer instaladores**, para ninguém rodar `apt`, clonar repositório nem resolver pacote à mão.
     - **Linux, sem internet:** um instalador executável (`.run`) que leva junto os `.deb` das dependências da **versão exata do Mint** do notebook. Depende de saber essa versão.
-    - **Windows (prioridade do autor para depois):** instalador para Windows. O caminho técnico é **decisão em aberto** (preview das opções em 27/11/2026): A) mesma stack GTK 3 + GStreamer empacotada com MSYS2 (código quase igual, instalador grande), B) outro toolkit (reescreve `ui/`, não recomendado), C) só isolar o que é específico de Linux no código (autostart, inibição de suspensão, rede, pasta de música, `.deb`). Qualquer opção exige ADR e quebra a meta de 20 MB no Windows.
+    - **Windows (prioridade do autor para depois):** instalador para Windows. **Decidido em 28/11/2026 (ADR-0031):** opção B, trocar o toolkit da `ui/` por um multiplataforma (candidato: Qt/PySide), motivado pela máquina do orientador ser Windows. `core/player.py` continua em GStreamer. Implementação fica para depois do M9 — hoje só a decisão foi registrada. Quebra a meta de 20 MB no Windows, a confirmar quando a implementação começar.
 11. **M9 – Avaliação:** `tools/measure.sh` e `docs/testes-usabilidade.md` com o roteiro de tarefas (ex.: "toque o disco X", "pause", "volte para a estante", "monte um disco com estas músicas"), a planilha de tempo e erros e o questionário SUS em português.
 
 ## 13. Comandos

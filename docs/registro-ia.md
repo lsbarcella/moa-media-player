@@ -306,3 +306,10 @@ Diário curto de cada sessão com o assistente de IA (Claude Code), para o apên
 - **Feito:** `docs/preview/tipografia.html` (fontes, pesos, caixa, números e pares); **ADR-0030** (decisão e o que falta); `docs/pendencias.md` (git, decisões, próximos passos, perguntas em aberto, hipóteses a validar).
 - **Achados:** a Atkinson está no apt (141 KB, SIL OFL), mas só em Regular e Bold (2021); o pacote `fonts-ibm-plex` tem 41,8 MB e foi descartado; `document.fonts.check` não detecta fonte instalada (usa-se a medição de largura num canvas).
 - **NÃO implementado:** a tipografia no código. **NÃO testado** no notebook do pai.
+
+## 28/11/2026 — Instalador Windows (ADR-0031) e preparação de material para o orientador
+
+- **Pedido:** instalar o projeto neste computador (Windows) e trocar para `feature/tema-hifi`. No meio da conversa, o autor revelou o objetivo real: quer um instalador para Windows, porque a máquina do orientador provavelmente é Windows; perguntou se a escolha de bibliotecas (GTK3/GStreamer) tinha sido um erro.
+- **Feito:** a IA explicou que não foi erro — é uma troca já prevista no CLAUDE.md (M10) — e apresentou uma tabela comparando as opções A (GTK3+GStreamer empacotado para Windows) e B (trocar o toolkit da `ui/`). O autor escolheu **B**, autorizando uma exceção ao "sem `pip install`" só para a UI do futuro instalador Windows. Registrado em **ADR-0031**, `docs/pendencias.md` e no CLAUDE.md (seções 11 e 12), sem nenhuma mudança de código — fica para depois do M9, por falta de tempo nesta sessão.
+- **Troca de plano:** sem tempo para implementar hoje, o autor decidiu usar o tempo restante para gerar material de demonstração para o orientador (capturas de tela com `tools/telas.py` e medição de desempenho com `tools/measure.sh`), reunidos numa página HTML ou `.docx`.
+- **Ambiente:** o terminal é Windows nativo (Git Bash/MSYS); o app precisa de GTK3/GStreamer, então roda pelo WSL (Ubuntu) disponível na máquina.
