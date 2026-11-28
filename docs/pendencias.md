@@ -17,17 +17,20 @@ Estado em **28/11/2026**. Este arquivo existe para o autor (e a IA) retomarem de
 
 ## Próximos passos (em ordem sugerida)
 1. **Implementar a tipografia** (ADR-0030): `font-family` e pesos no `theme.py`; `fonts-atkinson-hyperlegible` e `fonts-roboto-slab` no `.deb` e no `check_deps.sh`; testes; conferir as telas nos 4 tamanhos de letra.
-2. Decidir: estado "Pausado" ou "PAUSADO"; números de largura igual (recomendado); a Roboto Slab só nos nomes (combinado).
+2. Estado "PAUSADO" (decidido); números de largura igual; Roboto Slab só nos nomes (combinado).
 3. No notebook: `apt-cache policy fonts-atkinson-hyperlegible fonts-roboto-slab` (e se falta a Atkinson no Mint, embutir).
 4. **Mergear** `feature/tema-hifi` na `dev` (PR) e testar no notebook; apagar as branches remotas já mergeadas.
 
+## Decididas pelo autor em 28/11/2026 (a implementar)
+- Estado no visor: **"PAUSADO"** em maiúsculas (como "TOCANDO"); números de largura igual (recomendado).
+- **Artista e ano também na Estante**, sob a capa.
+- Tela **"Sobre este disco"** (capa grande, ano, faixas com duração).
+- **Transporte** (Anterior, Tocar/Pausar, Próxima) **só com símbolo**, com nome acessível e estado escrito no visor. Exige reescrever a regra de texto do CLAUDE.md e um ADR; hipótese a validar no teste.
+- A barra do pé **fica até fechar o app** (o botão de guardar não volta).
+
 ## Perguntas em aberto para o autor
-- **Capa do MusicBrainz não aparece:** rodar no notebook `grep -i musicbrainz ~/.local/share/moa/moa.log | tail -20` e trazer o resultado. (A regra atual: só baixa capa para disco sem capa própria, e só mostra na abertura seguinte.)
-- Artista e ano também **na Estante**, sob a capa?
-- Opção C: tela **"Sobre este disco"** (capa grande, ano, faixas com duração).
-- **Transporte** (Anterior, Tocar/Pausar, Próxima) também só com símbolo, ou com texto?
-- A barra do pé fica na tela até fechar o app depois de pôr um disco: aceitável, ou o botão de guardar volta?
-- Interruptor de aparência "Simples ou Aparelho" (I7), nunca decidido.
+- **Capa do MusicBrainz não aparece:** rodar no notebook (app fechado serve) `grep -i musicbrainz ~/.local/share/moa/moa.log | tail -20` e trazer o resultado; o app precisa ter rodado antes com internet. (A regra atual: só baixa capa para disco sem capa própria, e só mostra na abertura seguinte.)
+- Interruptor "Simples ou Aparelho" (I7): explicado ao autor; recomendação da IA é **não fazer** (aguardando resposta).
 - Cor da lombada da caixa de CD e a sombra rígida (padrões atuais: cinza-escuro e preta).
 
 ## Para validar no teste de usabilidade (hipóteses)

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moa — interruptor de aparência (I7, preview)</title>
+<style>
+/* Preview em HTML (não é o app). Mostra o I7 de duas formas: o mesmo "Tocando agora" no visual Aparelho e no visual Simples. */
+:root{--ink:#16181A;--case:#26282B;--case-hi:#3A3D41;--tray:#0F1011;--key-hi:#E4E4E1;--key:#C4C4C0;--key-lo:#9E9E9A;--key-edge:#F6F6F4;--key-shadow:#5B5B58;
+ --keyon:#74746F;--plate-lo:#A7A9AC;--glass-hi:#FFF1C8;--glass-lo:#F2CF76;--go:#1F4D2B;--lampon:#B7E4A8;--fs:18px}
+*{box-sizing:border-box}
+body{margin:0;background:#DEDEDA;color:var(--ink);font:600 16px/1.4 system-ui,sans-serif}
+.topo{padding:16px 24px;background:#fff;border-bottom:3px solid #44484d}.topo h1{margin:0 0 4px;font-size:24px}.topo p{margin:0 0 6px;max-width:100ch;color:#3c4146}
+main{max-width:1280px;margin:auto;padding:22px;display:grid;gap:34px}
+h2{margin:0 0 4px;font-size:21px}.res{margin:0 0 12px;max-width:100ch;color:#3c4146}
+.par{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.par{grid-template-columns:1fr}}
+.rot{font-weight:800;margin:0 0 6px}
+.janela{border:3px solid #16181A;border-radius:10px;overflow:hidden;box-shadow:0 6px 0 rgba(0,0,0,.25);font-size:var(--fs)}
+.tit{background:#cfd0cc;padding:6px 12px;font:700 14px system-ui;display:flex;justify-content:space-between}
+.cab{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;border-bottom:3px solid var(--case);font-weight:800;font-size:calc(var(--fs)*1.2)}
+.corpo{padding:16px}
+
+/* ===== APARELHO ===== */
+.ap{background:#F2F2EF}.ap .cab{background:#fff}
+.ap .tecla{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:64px;min-height:64px;padding:8px 16px;font:800 var(--fs)/1.15 system-ui;border-radius:9px;
+ border:2px solid var(--key-shadow);border-top-color:var(--key-edge);border-left-color:var(--key-edge);background-color:var(--key);
+ background-image:radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.55) 0,rgba(255,255,255,0) 65%),linear-gradient(var(--key-hi),var(--key) 55%,var(--key-lo));
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -3px 0 rgba(0,0,0,.18),0 2px 0 rgba(0,0,0,.55)}
+.ap .tecla.on{background-color:var(--keyon);color:#fff;background-image:linear-gradient(#62625E,#74746F 40%,#8C8C87);box-shadow:inset 0 3px 6px rgba(0,0,0,.6)}
+.ap .bandeja{display:flex;gap:6px;padding:7px;border-radius:14px;background:var(--tray);border:2px solid #4A4D52;box-shadow:inset 0 2px 5px rgba(0,0,0,.9)}
+.ap .bandeja .tecla{flex:1}
+.ap .gabinete{position:relative;background-color:var(--case);border:3px solid var(--plate-lo);border-radius:18px;padding:16px;color:#fff;
+ background-image:repeating-linear-gradient(to right,rgba(255,255,255,.035) 0 1px,rgba(0,0,0,0) 2px 4px),linear-gradient(var(--case-hi),var(--case));
+ box-shadow:inset 0 2px 0 rgba(255,255,255,.18),inset 0 0 0 2px #000,0 6px 0 rgba(0,0,0,.4)}
+.ap .parafuso{position:absolute;width:11px;height:11px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#eee,#7b7e82);border:1px solid #111}
+.ap .visor{border:4px solid #000;border-radius:12px;padding:10px 14px;color:var(--ink);background:linear-gradient(var(--glass-hi),var(--glass-lo));box-shadow:inset 0 0 12px rgba(0,0,0,.35)}
+.ap .tr{flex:1;height:26px;border-radius:13px;background:#fff;border:3px solid #000;overflow:hidden;box-shadow:inset 0 3px 5px rgba(0,0,0,.45)}
+.ap .ch{height:100%;width:38%;background:var(--go);box-shadow:inset 0 3px 0 rgba(255,255,255,.3)}
+.ap .botao{width:80px;height:80px;border-radius:50%;flex:none;background:conic-gradient(#d8d8d4,#8d8d89,#e6e6e2,#8d8d89,#d8d8d4);border:3px solid #000;box-shadow:inset 0 0 0 6px #1c1e20}
+.ap .lamp{width:18px;height:18px;border-radius:50%;border:3px solid #8b8e92;background:#4A4F54;box-shadow:0 0 0 2px #000;flex:none}
+.ap .lamp.on{background:var(--lampon);box-shadow:0 0 0 2px #000,0 0 10px var(--lampon)}
+
+/* ===== SIMPLES: o mesmo conteúdo, sem material nenhum ===== */
+.si{background:#fff}.si .cab{background:#fff;border-bottom:2px solid #000}
+.si .tecla{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:64px;min-height:64px;padding:8px 16px;font:800 var(--fs)/1.15 system-ui;
+ border-radius:6px;border:3px solid #000;background:#fff;color:#000}
+.si .tecla.on{background:#000;color:#fff}
+.si .bandeja{display:flex;gap:10px}.si .bandeja .tecla{flex:1}
+.si .gabinete{position:relative;border:3px solid #000;border-radius:8px;padding:16px;background:#fff}
+.si .parafuso{display:none}
+.si .visor{border:3px solid #000;border-radius:6px;padding:10px 14px;background:#fff}
+.si .tr{flex:1;height:22px;border-radius:4px;background:#fff;border:3px solid #000;overflow:hidden}
+.si .ch{height:100%;width:38%;background:#000}
+.si .botao{display:none}
+.si .lamp{width:18px;height:18px;border-radius:50%;border:3px solid #000;background:#fff;flex:none}
+.si .lamp.on{background:#000}
+
+.visor .est{display:flex;align-items:center;gap:10px;font-weight:800}
+.visor small{display:block;font-weight:600;font-size:calc(var(--fs)*.85)}
+.gabinete>*+*{margin-top:12px}
+.prog{display:flex;align-items:center;gap:10px;font-weight:800;font-size:calc(var(--fs)*.9)}
+.ap .prog{color:#fff}
+.vol{display:flex;align-items:center;gap:10px}
+.vol .tecla{flex:1}
+.ap .vol{padding:8px;border-radius:14px;background:var(--tray);border:2px solid #4A4D52}
+.vi{width:34px;height:26px}.vi path{fill:currentColor}.vi .s{stroke:currentColor;stroke-width:2.4;stroke-linecap:round;fill:none}
+.centro{text-align:center;font-weight:800}
+.ap .gabinete .centro{color:#fff}
+.est2{display:flex;gap:14px}
+.cd{width:92px;height:92px;border-radius:4px;display:grid;place-items:center;color:#fff;font:800 14px system-ui;background:#7A1F2E}
+.ap .cd{box-shadow:inset 10px 0 0 #15171a,0 3px 0 rgba(0,0,0,.5);border:2px solid var(--plate-lo)}
+.si .cd{border:3px solid #000}
+.ap .estante{background:var(--case);padding:14px;border-bottom:12px solid var(--plate-lo);box-shadow:inset 0 10px 14px rgba(0,0,0,.55)}
+.si .estante{padding:14px;border-bottom:4px solid #000}
+.estante .d{text-align:center;font-weight:800;font-size:15px}.ap .estante .d{color:#fff}
+
+/* ===== Opção B do interruptor: tecla travada ===== */
+.opcoes{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media(max-width:900px){.opcoes{grid-template-columns:1fr}}
+.cartao{background:#fff;border:2px solid #B9BBBD;border-radius:14px;padding:14px 18px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.cartao h3{margin:0 0 8px;font-size:calc(var(--fs)*1.15)}
+.cartao .banco{display:grid;gap:8px}
+.cartao .banco.lado{grid-template-columns:1fr 1fr}
+.mini-ap{width:100%;height:72px;border-radius:10px;margin-bottom:6px}
+.mini-ap.a{background:linear-gradient(#3A3D41,#26282B);border:3px solid #A7A9AC;position:relative}
+.mini-ap.a::after{content:"";position:absolute;left:14px;right:14px;top:18px;height:26px;border-radius:8px;background:linear-gradient(#FFF1C8,#F2CF76);border:3px solid #000}
+.mini-ap.s{background:#fff;border:3px solid #000;position:relative}
+.mini-ap.s::after{content:"";position:absolute;left:14px;right:14px;top:18px;height:26px;border-radius:5px;border:3px solid #000}
+.aviso{background:#fff;border-left:6px solid #14407A;padding:10px 14px;max-width:100ch}
+</style>
+</head>
+<body>
+<header class="topo"><h1>I7: interruptor de aparência "Aparelho" ou "Simples"</h1>
+<p>Preview em HTML (não é o app). O I7 seria uma opção nas <b>Configurações</b> para escolher como o app se parece. <b>A recomendação da IA continua sendo não fazer</b>; este preview existe para você ver o que se ganha e o que se perde.</p>
+<p><b>Exemplo 1</b> compara a mesma tela nos dois visuais. <b>Exemplo 2</b> mostra onde e como o interruptor apareceria nas Configurações, em duas formas.</p></header>
+<main>
+
+<section><h2>Exemplo 1: a mesma tela, nos dois visuais</h2>
+<p class="res">O conteúdo é idêntico (mesmos textos, mesmos tamanhos de botão de 64 px, mesmo contraste). Só muda o material: no Aparelho há metal, bisel, parafusos, visor de vidro e botão de volume; no Simples só bordas pretas e fundo branco.</p>
+<div class="par">
+
+ <div><p class="rot">Aparelho (visual atual)</p>
+ <div class="janela ap"><div class="tit"><span>Moa Media Player</span><span>—  □  ✕</span></div>
+  <div class="cab"><span class="tecla">‹ Voltar para a estante</span><span>Tocando agora</span></div>
+  <div class="corpo"><div class="gabinete">
+   <span class="parafuso" style="left:7px;top:7px"></span><span class="parafuso" style="right:7px;top:7px"></span><span class="parafuso" style="left:7px;bottom:7px"></span><span class="parafuso" style="right:7px;bottom:7px"></span>
+   <div class="visor"><div class="est"><span class="lamp on"></span>TOCANDO</div><strong>Música 3</strong><small>Faixa 3 de 12 · Disco 1 · 1998</small></div>
+   <div class="bandeja"><span class="tecla">⏮</span><span class="tecla on">❚❚</span><span class="tecla">⏭</span></div>
+   <div class="prog"><span>1:24</span><div class="tr"><div class="ch"></div></div><span>3:42</span></div>
+   <div class="vol"><span class="tecla"><svg class="vi" viewBox="0 0 32 24"><path d="M2 8h5l7-6v20l-7-6H2z"/><path class="s" d="M19 12h8"/></svg></span><div class="botao"></div><span class="tecla"><svg class="vi" viewBox="0 0 32 24"><path d="M2 8h5l7-6v20l-7-6H2z"/><path class="s" d="M19 12h8M23 8v8"/></svg></span></div>
+   <div class="centro">Volume: 6 de 10</div>
+   <span class="tecla on" style="width:100%"><span class="lamp on"></span>Voz mais clara: ligada</span>
+  </div></div></div></div>
+
+ <div><p class="rot">Simples (visual alternativo)</p>
+ <div class="janela si"><div class="tit"><span>Moa Media Player</span><span>—  □  ✕</span></div>
+  <div class="cab"><span class="tecla">‹ Voltar para a estante</span><span>Tocando agora</span></div>
+  <div class="corpo"><div class="gabinete">
+   <div class="visor"><div class="est"><span class="lamp on"></span>TOCANDO</div><strong>Música 3</strong><small>Faixa 3 de 12 · Disco 1 · 1998</small></div>
+   <div class="bandeja"><span class="tecla">⏮</span><span class="tecla on">❚❚</span><span class="tecla">⏭</span></div>
+   <div class="prog"><span>1:24</span><div class="tr"><div class="ch"></div></div><span>3:42</span></div>
+   <div class="vol"><span class="tecla"><svg class="vi" viewBox="0 0 32 24"><path d="M2 8h5l7-6v20l-7-6H2z"/><path class="s" d="M19 12h8"/></svg></span><span class="tecla"><svg class="vi" viewBox="0 0 32 24"><path d="M2 8h5l7-6v20l-7-6H2z"/><path class="s" d="M19 12h8M23 8v8"/></svg></span></div>
+   <div class="centro">Volume: 6 de 10</div>
+   <span class="tecla on" style="width:100%"><span class="lamp on" style="border-color:#fff;background:#fff"></span>Voz mais clara: ligada</span>
+  </div></div></div></div>
+</div>
+
+<p class="res" style="margin-top:18px">A Estante também mudaria:</p>
+<div class="par">
+ <div class="janela ap"><div class="corpo"><div class="estante est2"><div class="d"><div class="cd">Disco 1</div>Disco 1</div><div class="d"><div class="cd" style="background:#1F4D6B">Disco 2</div>Disco 2</div><div class="d"><div class="cd" style="background:#4D6B1F">Disco 3</div>Disco 3</div></div></div></div>
+ <div class="janela si"><div class="corpo"><div class="estante est2"><div class="d"><div class="cd">Disco 1</div>Disco 1</div><div class="d"><div class="cd" style="background:#1F4D6B">Disco 2</div>Disco 2</div><div class="d"><div class="cd" style="background:#4D6B1F">Disco 3</div>Disco 3</div></div></div></div>
+</div></section>
+
+<section><h2>Exemplo 2: onde o interruptor apareceria nas Configurações</h2>
+<p class="res">Duas formas, ambas dentro do banco de teclas que já existe para "Tamanho da letra" (apertar uma solta a outra).</p>
+<div class="opcoes">
+ <div class="janela ap"><div class="cab"><span class="tecla">‹ Voltar</span><span>Configurações</span></div><div class="corpo">
+  <div class="cartao"><h3>A) Duas teclas com texto</h3>
+   <div class="banco bandeja" style="display:grid;padding:8px">
+    <span class="tecla on" style="justify-content:flex-start"><span class="lamp on"></span>✓ Aparelho de som</span>
+    <span class="tecla" style="justify-content:flex-start"><span class="lamp"></span>Simples</span></div>
+   <p style="margin:8px 0 0;font-size:15px">Nome e estado escritos. Igual ao "Tamanho da letra".</p></div></div></div>
+
+ <div class="janela ap"><div class="cab"><span class="tecla">‹ Voltar</span><span>Configurações</span></div><div class="corpo">
+  <div class="cartao"><h3>B) Duas miniaturas de como fica</h3>
+   <div class="banco lado">
+    <div><div class="mini-ap a"></div><span class="tecla on" style="width:100%"><span class="lamp on"></span>✓ Aparelho</span></div>
+    <div><div class="mini-ap s"></div><span class="tecla" style="width:100%"><span class="lamp"></span>Simples</span></div></div>
+   <p style="margin:8px 0 0;font-size:15px">O idoso vê o resultado antes de escolher. Mais claro, mais caro de desenhar.</p></div></div></div>
+</div>
+</section>
+
+<section><h2>O que se ganha e o que se perde</h2>
+<div class="aviso"><b>Ganha:</b> quem achar o aparelho pesado ou confuso troca sozinho (continua sem cuidador). Útil se o teste de usabilidade mostrar rejeição ao visual.<br>
+<b>Perde:</b> o dobro de telas para testar (4 paletas × 4 letras × 2 visuais); o contraste 7:1 precisa ser checado no segundo visual também; e a metáfora central do projeto passa a ser opcional, o que enfraquece o argumento do TCC. Pode também virar um "modo para quem entende", que o CLAUDE.md proíbe.<br>
+<b>Alternativa barata:</b> não implementar agora; levar a pergunta ao teste de usabilidade ("o visual atrapalha?") e só construir o Simples se a resposta for sim.</div></section>
+
+</main>
+</body></html>

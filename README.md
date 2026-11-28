@@ -54,10 +54,23 @@ Para **tocar MP3** o GStreamer usa o `gstreamer1.0-plugins-good`; arquivos de ou
 
 ## Executar
 
-A partir do código-fonte (baixe o zip da branch ou clone o repositório):
+**Jeito mais simples (Linux Mint/Ubuntu/Debian):** baixe o zip do projeto, extraia e rode
+`executar.sh`. Ele confere os pacotes, oferece instalar o que faltar (pede a sua senha) e abre o
+app, sem instalar o Moa no sistema e sem abertura automática.
 
 ```bash
 cd moa-media-player
+bash executar.sh --exemplo    # 12 discos de exemplo, para quem não tem músicas à mão
+bash executar.sh              # usa a pasta de música do sistema (~/Música)
+bash executar.sh /caminho     # usa outra pasta de música
+```
+
+Pelo gerenciador de arquivos também funciona: botão direito em `executar.sh` e "Executar".
+O script desliga a rede (`MOA_SEM_REDE=1`), porque o atualizador de teste troca arquivos desta pasta.
+
+Direto pelo Python (para quem já tem as dependências):
+
+```bash
 python3 -m moa
 ```
 
